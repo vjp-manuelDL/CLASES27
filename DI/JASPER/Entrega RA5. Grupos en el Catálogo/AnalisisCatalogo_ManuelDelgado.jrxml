@@ -1,0 +1,269 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="CatalogoGaming_ManuelDelgado.jrmxl" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="d08cd519-0bea-44e5-ba27-db8ea37420a6">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="GAMING"/>
+	<parameter name="precioMax" class="java.lang.Double">
+		<defaultValueExpression><![CDATA[40d]]></defaultValueExpression>
+	</parameter>
+	<query language="sql"><![CDATA[SELECT titulo, plataforma, genero, stock, precio
+FROM tienda_gaming.videojuegos
+WHERE precio <= $P{precioMax}
+ORDER BY plataforma, titulo]]></query>
+	<field name="titulo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="titulo"/>
+		<property name="com.jaspersoft.studio.field.label" value="titulo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="videojuegos"/>
+	</field>
+	<field name="plataforma" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="plataforma"/>
+		<property name="com.jaspersoft.studio.field.label" value="plataforma"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="videojuegos"/>
+	</field>
+	<field name="genero" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="genero"/>
+		<property name="com.jaspersoft.studio.field.label" value="genero"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="videojuegos"/>
+	</field>
+	<field name="stock" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="stock"/>
+		<property name="com.jaspersoft.studio.field.label" value="stock"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="videojuegos"/>
+	</field>
+	<field name="precio" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="precio"/>
+		<property name="com.jaspersoft.studio.field.label" value="precio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="videojuegos"/>
+	</field>
+	<variable name="vJuegosGrupo" resetType="Group" calculation="Count" resetGroup="grupoPlataforma" class="java.lang.Integer">
+		<expression><![CDATA[$F{titulo}]]></expression>
+	</variable>
+	<variable name="vMediaGrupo" resetType="Group" calculation="Average" resetGroup="grupoPlataforma" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{precio}]]></expression>
+	</variable>
+	<variable name="vStockGrupo" resetType="Group" calculation="Sum" resetGroup="grupoPlataforma" class="java.lang.Integer">
+		<expression><![CDATA[$F{stock}]]></expression>
+	</variable>
+	<variable name="vJuegosTotal" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{titulo}]]></expression>
+	</variable>
+	<variable name="vMediaTotal" calculation="Average" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{precio}]]></expression>
+	</variable>
+	<variable name="vStockTotal" calculation="Sum" class="java.lang.Integer">
+		<expression><![CDATA[$F{stock}]]></expression>
+	</variable>
+	<group name="grupoPlataforma">
+		<expression><![CDATA[$F{plataforma}]]></expression>
+		<groupHeader>
+			<band height="56">
+				<element kind="textField" uuid="e7a2623a-2663-4472-87a2-8db58fe93a8e" x="0" y="0" width="555" height="25" fontSize="18.0" bold="true" hTextAlign="Center">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<expression><![CDATA[$F{plataforma}]]></expression>
+				</element>
+				<element kind="staticText" uuid="726a3d9c-16dc-4dc3-8b23-d22f87ca7096" x="10" y="36" width="150" height="20" bold="true" hTextAlign="Center">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f189e078-57e4-4a31-b5e2-bd601d0fe9f9"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<box padding="0">
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<text><![CDATA[Titulo	]]></text>
+				</element>
+				<element kind="staticText" uuid="a14fd64a-90e9-4904-b225-0426ed3078e0" x="160" y="36" width="110" height="20" bold="true">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5682da7f-d2ff-46ec-a264-929cb6d6f462"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<box padding="0">
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<text><![CDATA[ Plataforma]]></text>
+				</element>
+				<element kind="staticText" uuid="9e3be06c-72af-4e6b-b607-30dab85a9110" x="270" y="36" width="100" height="20" bold="true">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="772628e2-05aa-440e-a343-94e8b40f06e5"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<box padding="0">
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<text><![CDATA[ Genero]]></text>
+				</element>
+				<element kind="staticText" uuid="edc74e84-4822-4721-8bfd-c052ad9c7e51" x="370" y="36" width="70" height="20" bold="true" hTextAlign="Center">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6fd8dcba-5433-471d-a532-401a00d5e3c5"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<box padding="0">
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<text><![CDATA[Stock]]></text>
+				</element>
+				<element kind="staticText" uuid="29444e2c-31b2-4cda-929e-fab3f6967f4e" x="440" y="36" width="100" height="20" bold="true" hTextAlign="Right">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dd9144ab-f168-465d-b8a0-ed017b2f8c6a"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<box padding="0">
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<text><![CDATA[Precio ]]></text>
+				</element>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="50">
+				<element kind="textField" uuid="caa86075-adfe-4702-92a9-81a5819fab44" x="10" y="0" width="170" height="25" fontSize="18.0" bold="false" hTextAlign="Center">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<expression><![CDATA["Nº de juegos: " + $V{vJuegosGrupo}]]></expression>
+				</element>
+				<element kind="textField" uuid="0f088bf5-c087-407d-a6a1-796ab96a2d7a" x="180" y="0" width="170" height="25" fontSize="18.0" bold="false" hTextAlign="Center">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<expression><![CDATA["Stock total: " + $V{vStockGrupo}]]></expression>
+				</element>
+				<element kind="textField" uuid="8330bde1-6aff-4504-9596-2e5d3ef56d18" x="350" y="0" width="170" height="25" fontSize="18.0" pattern="'Precio medio: '#,##0.00 €" bold="false" hTextAlign="Center">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<expression><![CDATA[$V{vMediaGrupo} ]]></expression>
+				</element>
+			</band>
+		</groupFooter>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="120" splitType="Stretch">
+		<element kind="staticText" uuid="17796893-6a44-4a93-87f1-3d353d246cbc" x="-20" y="20" width="595" height="80" forecolor="#55EB1E" backcolor="#E31EA4" mode="Opaque" fontSize="29.0" strikeThrough="false" hTextAlign="Center" vTextAlign="Middle">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<text><![CDATA[VIDEOGÜEGOS · Análisis del catálogo.]]></text>
+		</element>
+		<element kind="textField" uuid="09f4d615-f426-421e-ab39-a8a9f5a5459e" x="386" y="-20" width="180" height="28" fontSize="20.0" pattern="MMMMM dd, yyyy" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="textField" uuid="1026918f-4c4e-4dcb-8735-717e0356be35" x="60" y="100" width="390" height="20" fontSize="13.0" hTextAlign="Center">
+			<expression><![CDATA["Precio topado hasta: " + $P{precioMax} + " €"]]></expression>
+		</element>
+	</title>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<element kind="textField" uuid="32186e39-0b53-4c26-b6eb-51ccc1ba0394" x="10" y="0" width="150" height="30" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f189e078-57e4-4a31-b5e2-bd601d0fe9f9"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<expression><![CDATA[$F{titulo}]]></expression>
+			</element>
+			<element kind="textField" uuid="b28460a0-9fb8-4092-a183-0c9032f6d758" x="160" y="0" width="110" height="30">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5682da7f-d2ff-46ec-a264-929cb6d6f462"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<expression><![CDATA[" " + $F{plataforma}]]></expression>
+			</element>
+			<element kind="textField" uuid="51256f58-a02b-4330-b567-a4ead1e308ab" x="270" y="0" width="100" height="30">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="772628e2-05aa-440e-a343-94e8b40f06e5"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<expression><![CDATA[" " + $F{genero}]]></expression>
+			</element>
+			<element kind="textField" uuid="91299455-2c0e-4416-8ed1-08fa9ff40f6c" x="370" y="0" width="70" height="30" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6fd8dcba-5433-471d-a532-401a00d5e3c5"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<expression><![CDATA[$F{stock}]]></expression>
+			</element>
+			<element kind="textField" uuid="9683c866-857d-4888-960c-501a75f3c8f3" x="440" y="0" width="100" height="30" hTextAlign="Right">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dd9144ab-f168-465d-b8a0-ed017b2f8c6a"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<expression><![CDATA[$F{precio} + " €"]]></expression>
+			</element>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+	<pageFooter height="80" splitType="Stretch">
+		<element kind="textField" uuid="c5c932ac-b089-4996-bb74-597ee4fc053c" x="500" y="50" width="70" height="30">
+			<expression><![CDATA[$V{PAGE_NUMBER} + " / " +  $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="385">
+		<element kind="textField" uuid="2ec0a4fa-eeec-42c9-bce4-796ca29dcaee" x="360" y="40" width="170" height="25" fontSize="18.0" pattern="'Precio medio: '#,##0.00 €" bold="false" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<expression><![CDATA[$V{vMediaTotal}]]></expression>
+		</element>
+		<element kind="textField" uuid="9484066d-0cfe-4066-a04c-7fc55eb92b23" x="190" y="40" width="170" height="25" fontSize="18.0" bold="false" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA["Stock total: " + $V{vStockTotal}]]></expression>
+		</element>
+		<element kind="textField" uuid="a7d86aa7-6b8c-4b22-a663-95e0b51499cc" x="20" y="40" width="170" height="25" fontSize="18.0" bold="false" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA["Nº de juegos: " + $V{vJuegosTotal}]]></expression>
+		</element>
+		<element kind="staticText" uuid="560b2e40-f284-4b77-8480-ac5994134ad8" x="176" y="9" width="173" height="30" bold="true" hTextAlign="Center">
+			<text><![CDATA[Resumen general]]></text>
+		</element>
+		<element kind="chart" uuid="e9d33a51-79f2-4f95-94fd-8159facc7071" x="67" y="120" width="420" height="224" evaluationTime="Report" chartType="bar">
+			<dataset kind="category" resetType="Report" incrementType="Group" incrementGroup="grupoPlataforma">
+				<series>
+					<seriesExpression><![CDATA["Nº de juegos"]]></seriesExpression>
+					<categoryExpression><![CDATA[$F{plataforma}]]></categoryExpression>
+					<valueExpression><![CDATA[$V{vJuegosGrupo}]]></valueExpression>
+				</series>
+			</dataset>
+			<plot categoryAxisLabelColor="#000000" categoryAxisTickLabelColor="#000000" categoryAxisLineColor="#000000" valueAxisLabelColor="#000000" valueAxisTickLabelColor="#000000" valueAxisLineColor="#000000">
+				<itemLabel/>
+			</plot>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</summary>
+</jasperReport>
