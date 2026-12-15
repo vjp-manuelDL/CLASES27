@@ -1,0 +1,25 @@
+# aqui se indica lo que NO se sube a Git
+
+# credenciales y configuracion privada (nunca al repositorio)
+.env
+*.json.key
+serviceAccount*.json
+
+# base de datos local (se crea sola al arrancar)
+/datos/
+
+# carpetas generadas al compilar
+/target/
+/out/
+/bin/
+/lib/
+/dist/
+
+# ficheros del sistema y del editor
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+
+# aqui las capturas sueltas y copias de seguridad, no hacen falta para que funcione la app
+/extras/

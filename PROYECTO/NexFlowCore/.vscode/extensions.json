@@ -1,0 +1,6 @@
+{
+    // aqui VS Code recomienda instalar el pack de Java al abrir la carpeta
+    "recommendations": [
+        "vscjava.vscode-java-pack"
+    ]
+}
