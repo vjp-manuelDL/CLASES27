@@ -1,0 +1,29 @@
+NEXFLOW CORE - USUARIOS Y CONTRASENAS
+=====================================
+
+Estas cuentas estan creadas en Firebase Authentication (proyecto nexflow-core)
+y su perfil y su rol estan en Firestore, en la coleccion usuarios
+Tambien funcionan en modo local (MODO_DATOS=local), donde se crean solas en SQLite
+
+ROL               NOMBRE                        CORREO                  CONTRASENA
+----------------  ----------------------------  ----------------------  --------------
+Administrador     Manuel Delgado Lopes          admin@nexflow.es        Admin1234
+Administrador     Karlos Gorrochategui Perez    admin2@nexflow.es       Admin1234
+Trabajador        Laura Martin                  trabajador@nexflow.es   Trabajador1234
+Practicas         Pablo Gomez                   practicas@nexflow.es    Practicas1234
+Cliente           Carlos Ruiz                   cliente@nexflow.es      Cliente1234
+
+QUE PUEDE HACER CADA ROL
+------------------------
+Administrador  todo, mas la seccion Usuarios (ver, cambiar rol y eliminar) y Actividad
+Trabajador     pedidos de todos los clientes, crear y gestionar flujos, responder consultas
+Practicas      ver y ejecutar flujos y leer consultas, sin poder cambiar nada
+Cliente        tienda, sus pedidos y sus consultas de ayuda
+
+NOTAS
+-----
+- Las cuentas nuevas que se registran desde la app son siempre de tipo Cliente
+- Solo un administrador puede cambiar el rol de otro usuario
+- El administrador no puede eliminarse ni cambiarse el rol a si mismo
+- Las contrasenas se pueden cambiar desde Mi perfil
+- En la pantalla de login, el enlace Usuarios de prueba rellena el correo y la contrasena
