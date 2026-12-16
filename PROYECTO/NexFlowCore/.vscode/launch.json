@@ -1,0 +1,25 @@
+{
+    // aqui estan las formas de arrancar el proyecto desde VS Code (F5 o Ejecutar y depurar)
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // aqui arranco la app normal
+            "type": "java",
+            "name": "NexFlow Core",
+            "request": "launch",
+            "mainClass": "com.easyautomation.nexflow.App",
+            "projectName": "nexflow-core",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            // aqui creo los usuarios de prueba en Firebase (solo una vez)
+            "type": "java",
+            "name": "Preparar Firebase",
+            "request": "launch",
+            "mainClass": "com.easyautomation.nexflow.PrepararFirebase",
+            "projectName": "nexflow-core",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}

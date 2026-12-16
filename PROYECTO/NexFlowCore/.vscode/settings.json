@@ -1,0 +1,11 @@
+{
+    // aqui VS Code recarga solo el pom.xml cuando cambia
+    "java.configuration.updateBuildConfiguration": "automatic",
+    // aqui todos los ficheros en UTF-8
+    "files.encoding": "utf8",
+    // aqui escondo carpetas generadas para que no molesten
+    "files.exclude": {
+        "target": true,
+        "bin": true
+    }
+}

@@ -1,0 +1,35 @@
+rules_version = '2';
+
+// aqui estan las reglas de seguridad de Firestore
+// se copian en Consola Firebase > Firestore Database > Reglas > Publicar
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // aqui compruebo si quien hace la peticion es administrador
+    function esAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid))
+        && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == 'ADMIN';
+    }
+
+    // aqui compruebo si el documento es del propio usuario
+    function esPropio(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /usuarios/{uid} {
+      // leer: cada uno su perfil y el admin todos
+      allow read: if esPropio(uid) || esAdmin();
+
+      // crear: solo tu propio perfil y siempre como CLIENTE (nadie se puede hacer admin solo)
+      allow create: if esPropio(uid) && request.resource.data.rol == 'CLIENTE';
+
+      // editar: el propio usuario sin tocar su rol, o el admin
+      allow update: if (esPropio(uid) && request.resource.data.rol == resource.data.rol) || esAdmin();
+
+      // borrar: solo el admin y nunca a si mismo
+      allow delete: if esAdmin() && !esPropio(uid);
+    }
+  }
+}
