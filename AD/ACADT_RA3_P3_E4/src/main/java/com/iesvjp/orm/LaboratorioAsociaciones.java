@@ -34,7 +34,7 @@ public class LaboratorioAsociaciones {
 
     // 1. solo añado a la lista, sin poner el departamento al empleado
     private static void paso1SoloLadoInverso() {
-        System.out.println("\n1. Solo el lado inverso");
+        System.out.println("Solo el lado inverso");
         Departamento d = new Departamento("Ventas", "Barcelona");
         Empleado e = new Empleado("López", "Vendedor", 1300.0);
         d.getEmpleados().add(e); // solo la lista, e.departamento sigue a null
@@ -46,7 +46,7 @@ public class LaboratorioAsociaciones {
 
     // 2. igual pero con addEmpleado
     private static void paso2LosDosLados() {
-        System.out.println("\n2. Los dos lados");
+        System.out.println("Los dos lados");
         Departamento d = new Departamento("Marketing", "Valencia");
         Empleado e = new Empleado("Gil", "Comercial", 1400.0);
         d.addEmpleado(e); // lista + e.setDepartamento(d)
@@ -58,7 +58,7 @@ public class LaboratorioAsociaciones {
     // 3. quito un empleado de un departamento con dos
     // para la segunda parte pon orphanRemoval = false en Departamento, ejecuta y vuelve a ponerlo a true
     private static void paso3QuitarEmpleado() {
-        System.out.println("\n3. Quitar un empleado");
+        System.out.println("Quitar un empleado");
         Departamento d = new Departamento("Compras", "Bilbao");
         Empleado e1 = new Empleado("Ruiz", "Comprador", 1350.0);
         Empleado e2 = new Empleado("Mora", "Comprador", 1350.0);
@@ -88,7 +88,7 @@ public class LaboratorioAsociaciones {
 
     // 4. borro un departamento que tiene empleados
     private static void paso4EliminarDepartamento() {
-        System.out.println("\n4. Eliminar un departamento");
+        System.out.println(" Eliminar un departamento");
         Departamento d = new Departamento("Logística", "Zaragoza");
         Empleado e1 = new Empleado("Díaz", "Mozo", 1100.0);
         Empleado e2 = new Empleado("Vega", "Mozo", 1100.0);
@@ -100,7 +100,7 @@ public class LaboratorioAsociaciones {
         EntityTransaction tx = em.getTransaction();
         try {
             tx.begin();
-            Departamento dep = em.find(Departamento.class, d.getId()); // remove necesita un objeto managed
+            Departamento dep = em.find(Departamento.class, d.getId()); // remove necesita un objeto
             em.remove(dep); // por el cascade tambien se borran sus empleados
             System.out.println("Borro el departamento y hago commit:");
             tx.commit(); // delete de los empleados y despues del departamento
@@ -112,13 +112,15 @@ public class LaboratorioAsociaciones {
         } finally {
             em.close();
         }
-        System.out.println("¿Siguen sus empleados en la tabla? " + (buscarEmpleado(e1.getId()) != null)
-                + " / " + (buscarEmpleado(e2.getId()) != null));
+        boolean sigueDiaz = buscarEmpleado(e1.getId()) != null;
+        boolean sigueVega = buscarEmpleado(e2.getId()) != null;
+        System.out.println("Sigue Díaz en la tabla: " + sigueDiaz);
+        System.out.println("Sigue Vega en la tabla: " + sigueVega);
     }
 
     // 5. guardo un empleado cuyo departamento no esta guardado
     private static void paso5EntidadSinGuardar() {
-        System.out.println("\n5. Entidad sin guardar");
+        System.out.println("Entidad sin guardar");
         Departamento d = new Departamento("Calidad", "Sevilla"); // transient, no lo guardo
         Empleado e = new Empleado("Pérez", "Técnico", 1500.0);
         e.setDepartamento(d);
@@ -163,7 +165,7 @@ public class LaboratorioAsociaciones {
 
     // 6. uso la lista despues de cerrar el em
     private static void paso6ColeccionConEmCerrado() {
-        System.out.println("\n6. Colección con el EntityManager cerrado");
+        System.out.println("Coleccion con el EntityManager cerrado");
         Departamento nuevo = new Departamento("Soporte", "Málaga");
         nuevo.addEmpleado(new Empleado("Ramos", "Técnico", 1450.0));
         nuevo.addEmpleado(new Empleado("Núñez", "Técnico", 1450.0));
@@ -192,14 +194,14 @@ public class LaboratorioAsociaciones {
 
     // 7. leo idDepartamento, la columna mapeada dos veces
     private static void paso7ColumnaDosVeces() {
-        System.out.println("\n7. Columna mapeada dos veces");
+        System.out.println(" Columna mapeada dos veces");
         Departamento d = new Departamento("Legal", "Granada");
         Empleado e = new Empleado("Sanz", "Abogado", 2200.0);
         d.addEmpleado(e);
         guardar(d);
 
         Empleado bd = buscarEmpleado(e.getId()); // lo leo de la bd, en memoria idDepartamento sigue null
-        System.out.println(bd.getApellido() + " -> idDepartamento = " + bd.getIdDepartamento());
+        System.out.println(bd.getApellido() + " : idDepartamento = " + bd.getIdDepartamento());
     }
 
     // auxiliares

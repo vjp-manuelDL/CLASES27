@@ -31,7 +31,7 @@ public class Empleado {
     @JoinColumn(name = "departamento_id")
     private Departamento departamento;
 
-    // paso 7: la misma columna mapeada otra vez como numero
+    // la misma columna mapeada otra vez como numero
     // sin insertable y updatable a false da el error "Column 'departamento_id' is duplicated"
     // asi solo se puede leer, quien escribe la columna es el atributo departamento
     @Column(name = "departamento_id", insertable = false, updatable = false)

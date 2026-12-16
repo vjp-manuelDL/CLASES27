@@ -44,7 +44,7 @@ public class AcademiaApp {
                         case 0 -> System.out.println("Saliendo...");
                         default -> System.out.println("Opción no válida");
                     }
-                } catch (NoEncontradoException | DuplicadoException e) { // mis excepciones
+                } catch (IllegalArgumentException e) { // no existe o esta repetido
                     System.out.println("ERROR: " + e.getMessage() + ". Operación deshecha.");
                 } catch (RuntimeException e) { // cualquier otro fallo, sigo con el menu
                     System.out.println("ERROR en la base de datos: " + e.getMessage());
@@ -88,7 +88,7 @@ public class AcademiaApp {
         String nombre = leerTexto("Nombre del curso: ", 60);
         Integer horas = leerHoras();
         Long idProfesor = leerLong("Id del profesor: ");
-        Long id = gestor.altaCurso(nombre, horas, idProfesor); // si el profesor no existe salta NoEncontradoException
+        Long id = gestor.altaCurso(nombre, horas, idProfesor); // si el profesor no existe salta IllegalArgumentException
         System.out.println("Curso guardado con id " + id);
     }
 

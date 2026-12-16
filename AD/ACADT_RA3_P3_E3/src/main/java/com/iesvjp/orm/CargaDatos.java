@@ -29,7 +29,7 @@ public class CargaDatos {
         } catch (RuntimeException e) {
             System.out.println("Error: " + e.getMessage());
         } finally {
-            JPAUtil.cerrar(); // la factoria se cierra una vez al final
+            JPAUtil.cerrar(); // se cierra una vez al final
         }
     }
 
@@ -60,7 +60,7 @@ public class CargaDatos {
                     + ", Jiménez tiene el id " + idJimenez);
         } catch (RuntimeException e) {
             if (tx.isActive()) {
-                tx.rollback(); // si falla deshago todo
+                tx.rollback(); // si falla deshago tofo
                 System.out.println("Error al guardar, se hace rollback");
             }
             throw e;
@@ -71,7 +71,7 @@ public class CargaDatos {
 
     // 2. desde el departamento llego a sus empleados
     private static void mostrarDepartamentos() {
-        System.out.println("\n2. Recuperar los departamentos");
+        System.out.println("2. Recuperar los departamentos");
         EntityManager em = JPAUtil.getEntityManager(); // em nuevo
         try {
             mostrar(em, idContabilidad);

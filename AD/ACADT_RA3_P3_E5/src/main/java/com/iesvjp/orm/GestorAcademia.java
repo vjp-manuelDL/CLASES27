@@ -90,7 +90,7 @@ public class GestorAcademia {
             tx.begin();
             Profesor p = em.find(Profesor.class, idProfesor);
             if (p == null) {
-                throw new NoEncontradoException("No existe ningún profesor con id " + idProfesor);
+                throw new IllegalArgumentException("No existe ningún profesor con id " + idProfesor);
             }
             Curso c = new Curso(nombre, horas);
             p.addCurso(c); // los dos lados
@@ -102,7 +102,7 @@ public class GestorAcademia {
                 tx.rollback(); // deshago
             }
             if (esDuplicado(e)) {
-                throw new DuplicadoException("Ya existe un curso llamado " + nombre);
+                throw new IllegalArgumentException("Ya existe un curso llamado " + nombre);
             }
             throw e;
         } finally {
@@ -125,7 +125,7 @@ public class GestorAcademia {
                 tx.rollback();
             }
             if (esDuplicado(e)) {
-                throw new DuplicadoException("Ya existe un alumno con ese email o un carnet con ese número");
+                throw new IllegalArgumentException("Ya existe un alumno con ese email o un carnet con ese número");
             }
             throw e;
         } finally {
@@ -236,7 +236,7 @@ public class GestorAcademia {
             Curso c = buscarCurso(em, idCurso);
             Profesor nuevo = em.find(Profesor.class, idProfesor);
             if (nuevo == null) {
-                throw new NoEncontradoException("No existe ningún profesor con id " + idProfesor);
+                throw new IllegalArgumentException("No existe ningún profesor con id " + idProfesor);
             }
             Profesor anterior = c.getProfesor();
             if (anterior != null) {
@@ -272,7 +272,7 @@ public class GestorAcademia {
                 tx.rollback();
             }
             if (esDuplicado(e)) {
-                throw new DuplicadoException("Ya existe un carnet con el número " + numeroNuevo);
+                throw new IllegalArgumentException("Ya existe un carnet con el número " + numeroNuevo);
             }
             throw e;
         } finally {
@@ -327,11 +327,11 @@ public class GestorAcademia {
         return a;
     }
 
-    // find que lanza mi excepcion si no esta
+    // find que lanza un error si no esta
     private Alumno buscarAlumno(EntityManager em, Long id) {
         Alumno a = em.find(Alumno.class, id);
         if (a == null) {
-            throw new NoEncontradoException("No existe ningún alumno con id " + id);
+            throw new IllegalArgumentException("No existe ningún alumno con id " + id);
         }
         return a;
     }
@@ -339,7 +339,7 @@ public class GestorAcademia {
     private Curso buscarCurso(EntityManager em, Long id) {
         Curso c = em.find(Curso.class, id);
         if (c == null) {
-            throw new NoEncontradoException("No existe ningún curso con id " + id);
+            throw new IllegalArgumentException("No existe ningún curso con id " + id);
         }
         return c;
     }
